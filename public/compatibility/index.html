@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PHEV Monitorの対応車種（アウトランダーPHEV GN0W前期・後期）、OBD-IIアダプター方式（BLE / Classic SPP）、対応画面サイズをご案内します。">
+  <title>対応車種・機器・画面サイズ | PHEV Monitor — TripCurrent Studio</title>
+  <link rel="icon" href="/media/tripcurrent-developer-icon.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="canonical" href="https://tripcurrent-studio.web.app/compatibility/">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><img src="/media/tripcurrent-developer-icon.png" alt="" width="42" height="42"><span>TripCurrent Studio</span></a>
+    <nav aria-label="メインメニュー">
+      <a href="/app/">アプリ紹介</a>
+      <a href="/compatibility/" aria-current="page">対応機種</a>
+      <a href="/analyzer/">ログ解析</a>
+      <a href="/faq/">Q&amp;A</a>
+      <a href="/support/">サポート</a>
+    </nav>
+  </header>
+
+  <main class="legal wrap">
+    <h1>対応車種・機器・画面サイズ</h1>
+    <nav aria-label="言語 / Language">
+      <a href="#ja" hreflang="ja">日本語</a>
+      <a href="#en" lang="en" hreflang="en">English</a>
+    </nav>
+
+    <article lang="ja" aria-labelledby="ja">
+      <h2 id="ja">対応環境（日本語）</h2>
+      <p>PHEV Monitorは、車両のOBD-IIポートから読み取り専用でデータを取得します。車両側への設定変更や書き込みは行いません。</p>
+
+      <section>
+        <h3>対応車種</h3>
+        <ul>
+          <li><strong>三菱 アウトランダー PHEV（GN0W 前期 2021–2024）</strong>：20.0 kWh 駆動用バッテリー仕様に対応。</li>
+          <li><strong>三菱 アウトランダー PHEV（GN0W 後期 2025+）</strong>：22.7 kWh・96セル・シートベンチレーション等の仕様差に対応。</li>
+          <li>上記以外の車種（他世代PHEV・EV等）は、実車検証が完了したものから順次案内します。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>OBD-II アダプター通信方式</h3>
+        <ul>
+          <li><strong>Bluetooth Low Energy（BLE）</strong> および <strong>Bluetooth Classic（SPP）</strong> の両方式に対応（自動判別・固定切替可能）。</li>
+          <li>初回接続時にアダプターとの互換性（ATコマンド応答・フロー制御・往復遅延）を自動判定し、負荷を抑えた取得周期へ調整します。</li>
+          <li>車両の駐車休止（イグニッションOFF）を検知すると、自動接続設定が有効でも無通信状態を維持して12V補機バッテリーを保護します。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>検証対象ディスプレイ・解像度</h3>
+        <ul>
+          <li><strong>車載ワイドディスプレイ</strong>：1790×720（238dpi）および 1686×720 相当の横長画面（RHD/LHD 右左ハンドル別レイアウト対応）。</li>
+          <li><strong>9インチ車載ディスプレイ</strong>：800×480（160dpi）相当の低高さ横長画面（Free画面で速度・シフト・SoC・航続・電力・12V電圧を第一面に表示）。</li>
+          <li><strong>スマートフォン縦・横</strong>：1080×2340 等の縦長画面（リフロー対応）および横向き固定表示。</li>
+        </ul>
+      </section>
+    </article>
+
+    <article lang="en" aria-labelledby="en">
+      <h2 id="en">Compatibility (English)</h2>
+      <p>PHEV Monitor reads vehicle data in read-only mode over OBD-II and does not modify vehicle settings.</p>
+
+      <section>
+        <h3>Supported Vehicles</h3>
+        <ul>
+          <li><strong>Mitsubishi Outlander PHEV (GN0W 2021–2024)</strong>: 20.0 kWh traction battery profile.</li>
+          <li><strong>Mitsubishi Outlander PHEV (GN0W 2025+)</strong>: 22.7 kWh, 96-cell battery, and late-model auxiliary/seat telemetry support.</li>
+          <li>Other PHEV/EV models will be listed only after on-vehicle verification is complete.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>OBD-II Adapters &amp; Protection</h3>
+        <ul>
+          <li>Supports both <strong>Bluetooth Low Energy (BLE)</strong> and <strong>Bluetooth Classic (SPP)</strong> with auto-detection.</li>
+          <li>Protects the 12V auxiliary battery by stopping all vehicle polling when parked sleep is detected.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Display Layouts</h3>
+        <ul>
+          <li>In-car ultrawide displays (1790×720 / 1686×720 at 238dpi) with RHD/LHD driver-proximity ordering.</li>
+          <li>9-inch compact landscape displays (800×480) and smartphone portrait/landscape (e.g. 1080×2340).</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>© 2026 TripCurrent Studio</span>
+    <nav aria-label="サイトの情報">
+      <a href="/">トップ</a>
+      <a href="/app/">アプリ紹介</a>
+      <a href="/analyzer/">ログ解析</a>
+      <a href="/faq/">Q&amp;A</a>
+      <a href="/support/">サポート</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+    </nav>
+  </footer>
+</body>
+</html>

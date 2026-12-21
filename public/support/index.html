@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PHEV Monitorのサポート・トラブルシューティング案内（OBD-II接続、ログ書き出し、機種変更バックアップ検証）。">
+  <title>サポート・トラブルシューティング | PHEV Monitor — TripCurrent Studio</title>
+  <link rel="icon" href="/media/tripcurrent-developer-icon.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="canonical" href="https://tripcurrent-studio.web.app/support/">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><img src="/media/tripcurrent-developer-icon.png" alt="" width="42" height="42"><span>TripCurrent Studio</span></a>
+    <nav aria-label="メインメニュー">
+      <a href="/app/">アプリ紹介</a>
+      <a href="/compatibility/">対応機種</a>
+      <a href="/analyzer/">ログ解析</a>
+      <a href="/faq/">Q&amp;A</a>
+      <a href="/support/" aria-current="page">サポート</a>
+    </nav>
+  </header>
+
+  <main class="legal wrap">
+    <h1>サポート・トラブルシューティング</h1>
+    <nav aria-label="言語 / Language">
+      <a href="#ja" hreflang="ja">日本語</a>
+      <a href="#en" lang="en" hreflang="en">English</a>
+    </nav>
+
+    <article lang="ja" aria-labelledby="ja">
+      <h2 id="ja">困ったときの確認手順</h2>
+
+      <section>
+        <h3>1. OBD-II アダプターに接続できない</h3>
+        <ul>
+          <li>車両のパワースイッチが ON（READY）状態か確認してください。駐車休止中は12Vバッテリー保護のため自動送信を行いません。</li>
+          <li>「設定 → 接続」で通信方式（自動 / BLE / Classic SPP）を確認し、別のアダプターへ切り替える場合は「MAC固定解除」をお試しください。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>2. 走行ログ・機種変更バックアップの確認</h3>
+        <ul>
+          <li>書き出した通常REC（JSONL）、1Hz CSV、共有ケース（CSV/JSON）、および機種変更用バックアップ（ZIP）は <a href="/analyzer/">TripCurrent Analyzer</a> でブラウザ内検証（サイズ・CRC照合含む）ができます。</li>
+          <li>サポート用レポートを書き出す場合、車台番号（VIN）や位置座標は自動で除去されます。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>3. お問い合わせ・規約</h3>
+        <p>プライバシーやデータに関するお問い合わせ窓口は <a href="/privacy/#ja">プライバシーポリシー（お問い合わせ）</a>、利用条件や改定履歴は <a href="/legal/">利用規約・改定履歴</a> をご確認ください。</p>
+      </section>
+    </article>
+
+    <article lang="en" aria-labelledby="en">
+      <h2 id="en">Support &amp; Troubleshooting</h2>
+      <section>
+        <h3>Connection &amp; Backup Checks</h3>
+        <ul>
+          <li>Ensure the vehicle is READY/ON when connecting. During parked sleep, polling stays paused to protect the 12V battery.</li>
+          <li>Verify exported logs (JSONL, 1Hz CSV, shared cases) and migration ZIP backups locally in <a href="/analyzer/">TripCurrent Analyzer</a>.</li>
+          <li>For privacy inquiries or terms, see <a href="/privacy/#en">Privacy Policy</a> and <a href="/legal/">Legal &amp; Changelog</a>.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>© 2026 TripCurrent Studio</span>
+    <nav aria-label="サイトの情報">
+      <a href="/">トップ</a>
+      <a href="/app/">アプリ紹介</a>
+      <a href="/compatibility/">対応機種</a>
+      <a href="/faq/">Q&amp;A</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+    </nav>
+  </footer>
+</body>
+</html>
