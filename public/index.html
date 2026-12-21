@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="アウトランダーPHEV（GN0W）向けAndroidアプリ PHEV Monitor。燃費・電費・回生を記録し、TripCurrent Analyzerで走行ログを比較。対応車種、製品版の公開予定、Q&Aをご案内します。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="TripCurrent Studio">
+  <meta property="og:title" content="PHEV Monitor・TripCurrent Analyzer | アウトランダーPHEVの走行ログ解析">
+  <meta property="og:description" content="アウトランダーPHEV（GN0W）の走行ログから燃費・電費・回生を確認。同じルートの記録を比較できます。">
+  <title>PHEV Monitor・TripCurrent Analyzer | アウトランダーPHEVの走行ログ解析</title>
+  <link rel="icon" href="/media/tripcurrent-developer-icon.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="canonical" href="https://tripcurrent-studio.web.app/">
+  <link rel="alternate" hreflang="ja" href="https://tripcurrent-studio.web.app/">
+  <link rel="alternate" hreflang="en" href="https://tripcurrent-studio.web.app/en/">
+  <link rel="alternate" hreflang="nb" href="https://tripcurrent-studio.web.app/nb/">
+  <link rel="alternate" hreflang="sv" href="https://tripcurrent-studio.web.app/sv/">
+  <link rel="alternate" hreflang="x-default" href="https://tripcurrent-studio.web.app/en/">
+  <meta property="og:url" content="https://tripcurrent-studio.web.app/">
+  <meta property="og:image" content="https://tripcurrent-studio.web.app/media/tripcurrent-coast.jpg">
+  <script defer src="/analytics.js" data-measurement-id="G-HJM1GDFY9J" data-site-origin="https://tripcurrent-studio.web.app"></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="TripCurrent Studio トップ">
+      <img src="/media/tripcurrent-developer-icon.png" alt="" width="42" height="42">
+      <span>TripCurrent Studio</span>
+    </a>
+    <nav aria-label="メインメニュー">
+      <a href="/analyzer/">ログ解析</a>
+      <a href="#plans">機能一覧</a>
+      
+      <a href="#roadmap">開発ノート</a>
+      <a href="#faq">Q&amp;A</a>
+      <a class="feedback-link" href="#feedback">意見・要望</a>
+    </nav>
+    <nav class="language-bar" aria-label="Language"><a href="/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/en/" lang="en" hreflang="en">English</a><a href="/nb/" lang="nb" hreflang="nb">Norsk</a><a href="/sv/" lang="sv" hreflang="sv">Svenska</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-image" src="/media/tripcurrent-coast.jpg" alt="" width="1600" height="900" fetchpriority="high">
+      <div class="hero-copy wrap">
+        <p class="product">PHEV Monitor &amp; TripCurrent Analyzer</p>
+        <h1>アウトランダーPHEVの走行ログ解析</h1>
+        <p class="intro">PHEV Monitorで取った走行ログを開いて、燃費・電費・回生を確認。同じルートの記録も比べられます。</p>
+        <div class="hero-actions">
+          <a class="primary" href="#screens">アプリの画面を見る</a>
+          <a class="analyzer-link" href="/analyzer/">ログ解析を開く</a>
+          <a class="test-link" href="#closed-test">先行テストについて</a>
+        </div>
+        <p class="privacy">走行ログはアップロードされません。</p>
+      </div>
+    </section>
+
+    <section class="information wrap" id="screens" aria-labelledby="screens-heading">
+      <h2 id="screens-heading">デモ画面</h2>
+      <p class="section-intro">画像を選ぶと拡大できます。画面の数値はデモ用です。実際の走行履歴や位置情報、車両識別子は含みません。</p>
+      <p class="section-intro"><a href="/screens/">画面紹介ページで詳しく見る</a></p>
+      <div class="screen-group"><h3>Free版の基本画面</h3><div class="screen-grid"><figure class="screen-card">
+      <a href="/media/screen-free-drive-wide.jpg"><img src="/media/screen-free-drive-wide.jpg" alt="PHEV Monitor — EV航続距離と電池残量（12.3インチ・ライト）" loading="lazy"></a>
+      <figcaption><strong>EV航続距離と電池残量</strong><span class="screen-meta">12.3インチ / ライト</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-free-drive-nine.png"><img src="/media/screen-free-drive-nine.png" alt="PHEV Monitor — 速度・回生電力・電池残量（9インチ・ライト）" loading="lazy"></a>
+      <figcaption><strong>速度・回生電力・電池残量</strong><span class="screen-meta">9インチ / ライト</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-free-drive-portrait.jpg"><img src="/media/screen-free-drive-portrait.jpg" alt="PHEV Monitor — 速度・電池残量・EV航続距離（スマホ縦・ライト）" loading="lazy"></a>
+      <figcaption><strong>速度・電池残量・EV航続距離</strong><span class="screen-meta">スマホ縦 / ライト</span></figcaption>
+    </figure></div></div>
+      <div class="screen-group"><h3>詳細表示と設定</h3><div class="screen-grid"><figure class="screen-card">
+      <a href="/media/screen-full-hv-twin.jpg"><img src="/media/screen-full-hv-twin.jpg" alt="PHEV Monitor HV 2眼ツインダイヤル画面（車載横・ダーク）" loading="lazy"></a>
+      <figcaption><strong>HV 2眼メーター（モーター＆エンジン）</strong><span class="screen-meta">車載横 / ダーク</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-full-charge-curve.jpg"><img src="/media/screen-full-charge-curve.jpg" alt="充電出力とSoCを同じ時間軸に描いたPHEV Monitorの画面（車載横・ダーク）" loading="lazy"></a>
+      <figcaption><strong>急速充電の出力とSoC</strong><span class="screen-meta">車載横 / ダーク・デモデータ</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-full-bms-96cell.jpg"><img src="/media/screen-full-bms-96cell.jpg" alt="PHEV Monitor BMS 96セル電圧バランス・SoH長期推移画面（車載横・ダーク）" loading="lazy"></a>
+      <figcaption><strong>96セルの電圧とSoHの推移</strong><span class="screen-meta">車載横 / ダーク</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-full-stats.jpg"><img src="/media/screen-full-stats.jpg" alt="PHEV Monitor 停車後の分析・期間統計画面（車載横・ダーク）" loading="lazy"></a>
+      <figcaption><strong>停車後の分析・期間統計</strong><span class="screen-meta">車載横 / ダーク</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-settings-themes.jpg"><img src="/media/screen-settings-themes.jpg" alt="PHEV Monitor — デモ走行・言語・表示スタイルの設定（ダーク）" loading="lazy"></a>
+      <figcaption><strong>デモ走行・言語・表示スタイルの設定</strong><span class="screen-meta">ダーク</span></figcaption>
+    </figure></div></div>
+    </section>
+    <section class="details wrap" aria-labelledby="details-heading">
+      <div>
+        <h2 id="details-heading" tabindex="-1">Androidアプリ<br>PHEV Monitor</h2>
+        <p class="section-intro">アウトランダーPHEV（GN0W）に対応。OBD-IIアダプターをつなぎ、車両データを読み取り専用で記録します。</p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>同じルートの燃費・電費を比較</dt>
+          <dd>同じ道を走ったケースを2〜4件並べ、走行条件と燃費・電費を確認できます。</dd>
+        </div>
+        <div>
+          <dt>充電とバッテリーの記録</dt>
+          <dd>充放電の出力、SoC、SoHや推定DCIRを、ログに応じて確認できます。</dd>
+        </div>
+        <div>
+          <dt>対応ファイル</dt>
+          <dd>通常REC（JSONL）、1Hz CSV、走行ケース（JSON）に対応。ログを選ぶとブラウザ内で解析します。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="information wrap" id="plans" aria-labelledby="plans-heading">
+      <h2 id="plans-heading">表示モードと機能</h2>
+      <p class="section-intro">最初に公開するFree版は無料です。ProとAdvancedは開発中の機能を紹介しています。</p>
+      <ul class="plan-grid"><li>
+    <h3>Free</h3><p>速度、シフト、電池残量など、純正メーターで見る基本情報をすっきり表示します。</p>
+  </li><li>
+    <h3>Pro</h3><p>走行ログをすべて保存。充電出力とSoCを1つのグラフで確認し、メーターSoCと実SoCを切り替えられます。</p>
+  </li><li>
+    <h3>Advanced</h3><p>1〜60分／1〜50 kmの範囲指定、96セルの個別電圧、自由レイアウト。</p>
+  </li></ul>
+    </section>
+    <section class="information wrap" id="closed-test" aria-labelledby="test-heading">
+      <h2 id="test-heading">先行テストに参加</h2>
+      <p class="section-intro">2027年1月にAndroidのクローズドテストを予定しています。OBD-IIアダプターがなくても、アプリのデモ走行で参加できます。</p>
+      <p class="section-intro">Google Playの製品版公開申請に向けて、12名以上の方に14日間連続でテスト参加登録をお願いしています。</p>
+      <p>応募受付の準備中です。開始後にこのページから応募できます。</p>
+    </section>
+    <section class="information wrap" id="roadmap" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading">製品版の公開予定</h2>
+      <p class="section-intro">国内での予定です。実車テストの結果とGoogle Playの審査に応じて更新します。</p>
+      <ol class="roadmap">
+        <li><time datetime="2026-12">2026年12月</time><div><h3>実車テスト</h3><p>GN0Wの前期・後期で、接続、走行記録、電池データの取得を確認します。</p></div></li>
+        <li><time datetime="2027-01">2027年1月</time><div><h3>Google Play クローズドテスト</h3><p>対応機器、使い勝手、更新後の記録保持、購入と復元を検証します。</p></div></li>
+        <li><span>テスト・審査後</span><div><h3>日本で製品版を公開</h3><p>公開日は決まり次第お知らせします。</p></div></li>
+      </ol>
+      <a href="/legal/#changes">お知らせ・改定履歴</a>
+    </section>
+
+    <section class="information wrap" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">よくある質問</h2>
+      <div class="faq-list">
+        <details><summary>どの車に対応しますか？</summary><p>Android版で現在開発・検証している車種は三菱アウトランダーPHEV（GN0W）です。対応するEVや追加の車種は、実車検証が済んだものから案内します。</p></details>
+        <details><summary>車の設定は変わりますか？</summary><p>PHEV Monitorは、対応するOBD-IIアダプター経由で車両情報を読み取るアプリです。走行中の操作は同乗者が行うか、安全な場所に停車して操作してください。</p></details>
+        <details><summary>Web解析にOBD-IIアダプターやログインは必要ですか？</summary><p>TripCurrent Analyzerでは、手元のCSV、JSON、JSONLファイルを開くだけで分析できます。車両データを新たに取得するには、Android版と対応アダプターを使います。</p></details>
+        <details><summary>走行ログはどこで解析されますか？</summary><p>TripCurrent Analyzerは、選んだファイルをブラウザ内で解析します。位置や時刻が含まれるログを他の人と共有する場合は、共有前にファイルの内容を確認してください。</p></details>
+        <details><summary>アプリはいつ公開されますか？</summary><p>最初に無料のFree版を公開する予定です。公開日は実車テストとGoogle Playの審査を経て決めます。<a href="#plans">Free版で使える機能を見る</a></p></details>
+      </div>
+    </section>
+    <section class="information wrap" id="feedback" aria-labelledby="feedback-heading">
+    <h2 id="feedback-heading">意見・要望</h2>
+    <p class="section-intro">使ってみたい機能や改善してほしい点をお寄せください。氏名・メールアドレス・車台番号・位置情報・生ログは入力しないでください。</p>
+    <p>受付フォームを準備しています。</p>
+  </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>© 2026 TripCurrent Studio</span>
+    <nav aria-label="サイトの情報">
+      <a href="/app/">アプリ紹介</a>
+      <a href="/screens/">画面紹介</a>
+      <a href="/compatibility/">対応機種</a>
+      <a href="/faq/">Q&amp;A</a>
+      <a href="/support/">サポート</a>
+      <a href="/legal/">利用規約・プライバシー</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/legal/#changes">改定履歴</a>
+      <a href="/legal/#cookies">Cookie</a>
+      <a href="#cookie-settings" id="cookie-link" hidden>Cookie設定を変更</a>
+    </nav>
+    <p class="trademark">PHEV MonitorとTripCurrent Analyzerは独立したサードパーティ製ツールです。三菱自動車工業株式会社および車両メーカー各社との提携・公認関係はありません。アウトランダーは三菱自動車工業株式会社の登録商標です。その他の商標は各権利者に帰属します。</p>
+  </footer>
+  <aside class="cookie-settings wrap" id="cookie-settings" aria-labelledby="cookie-heading" hidden>
+    <div><h2 id="cookie-heading">Cookie設定</h2><p>同意した場合に限り、Google Analyticsで紹介ページの利用状況を集計します。選択はいつでも変更できます。</p></div>
+    <div class="cookie-actions">
+      <button type="button" id="cookie-decline">必須のみ</button>
+      <button type="button" id="cookie-allow">すべて同意</button>
+    </div>
+  </aside>
+</body>
+</html>

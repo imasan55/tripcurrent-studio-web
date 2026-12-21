@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PHEV MonitorとTripCurrent Analyzerのよくある質問（対応車種、読み取り専用安全性、オフライン解析、共有データのプライバシー保護）。">
+  <title>よくある質問（Q&amp;A） | PHEV Monitor — TripCurrent Studio</title>
+  <link rel="icon" href="/media/tripcurrent-developer-icon.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="canonical" href="https://tripcurrent-studio.web.app/faq/">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><img src="/media/tripcurrent-developer-icon.png" alt="" width="42" height="42"><span>TripCurrent Studio</span></a>
+    <nav aria-label="メインメニュー">
+      <a href="/app/">アプリ紹介</a>
+      <a href="/compatibility/">対応機種</a>
+      <a href="/analyzer/">ログ解析</a>
+      <a href="/faq/" aria-current="page">Q&amp;A</a>
+      <a href="/support/">サポート</a>
+    </nav>
+  </header>
+
+  <main class="legal wrap">
+    <h1>よくある質問（Q&amp;A）</h1>
+    <nav aria-label="言語 / Language">
+      <a href="#ja" hreflang="ja">日本語</a>
+      <a href="#en" lang="en" hreflang="en">English</a>
+    </nav>
+
+    <article lang="ja" aria-labelledby="ja">
+      <h2 id="ja">質問一覧</h2>
+      <div class="faq-list">
+        <details open><summary>どの車種に対応していますか？</summary><p>現在開発・検証中の対象は三菱アウトランダーPHEV（GN0W 前期 2021–2024・20.0 kWh／後期 2025+・22.7 kWh）です。他車種は実車検証が完了次第案内します。</p></details>
+        <details><summary>OBD-II接続で車の設定が書き換わることはありますか？</summary><p>ありません。PHEV Monitorは読み取り専用（診断要求の送信と応答の記録のみ）で動作し、ECUへの書き込みや設定変更は行いません。</p></details>
+        <details><summary>オフラインで使えますか？アカウント登録は必要ですか？</summary><p>はい。アプリ独自のアカウント登録はなく、日常利用・走行記録・Web版の <a href="/analyzer/">TripCurrent Analyzer</a> ともに端末／ブラウザ内で完結します。</p></details>
+        <details><summary>共有用ケース出力と個人用バックアップの違いは何ですか？</summary><p>共有用ケース（CSV 57列 / JSON）では位置座標・絶対日時・メモ・識別子・除外区間の詳細を除き、比較用指標と除外有無フラグのみを出力します。個人用バックアップ（ZIP）は機種変更時の復元用です。</p></details>
+        <details><summary>走行ログがサーバーへ自動送信されることはありますか？</summary><p>ありません。TripCurrent Analyzerで開いたファイルもブラウザ内だけで解析され、外部サーバーへアップロードされません。詳細は <a href="/privacy/">プライバシーポリシー</a> をご確認ください。</p></details>
+        <details><summary>駐車中に12Vバッテリーが上がりませんか？</summary><p>駐車休止（車両の電源OFF状態）を検知すると、自動接続設定がオンのままでもOBD通信を停止し、無送信状態を維持します。</p></details>
+      </div>
+    </article>
+
+    <article lang="en" aria-labelledby="en">
+      <h2 id="en">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details><summary>Which vehicles are supported?</summary><p>Mitsubishi Outlander PHEV (GN0W 2021–2024 20.0 kWh and 2025+ 22.7 kWh). Additional vehicles will be announced after on-vehicle verification.</p></details>
+        <details><summary>Does the app modify vehicle ECU settings?</summary><p>No. PHEV Monitor is strictly read-only over OBD-II.</p></details>
+        <details><summary>Does it work offline without an account?</summary><p>Yes. No app account is required, and both the Android app and <a href="/analyzer/">TripCurrent Analyzer</a> process logs locally on your device.</p></details>
+        <details><summary>Are driving logs uploaded to a server?</summary><p>No. Files opened in TripCurrent Analyzer are analyzed strictly inside your browser. See the <a href="/privacy/">Privacy Policy</a> for details.</p></details>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>© 2026 TripCurrent Studio</span>
+    <nav aria-label="サイトの情報">
+      <a href="/">トップ</a>
+      <a href="/app/">アプリ紹介</a>
+      <a href="/compatibility/">対応機種</a>
+      <a href="/support/">サポート</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open drive logs exported from PHEV Monitor to review fuel use, electricity use, regenerative braking and battery readings.">
+  <title>Outlander PHEV drive log analysis | TripCurrent Studio</title>
+  <link rel="icon" href="/media/tripcurrent-developer-icon.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="canonical" href="https://tripcurrent-studio.web.app/en/">
+  <link rel="alternate" hreflang="ja" href="https://tripcurrent-studio.web.app/">
+  <link rel="alternate" hreflang="en" href="https://tripcurrent-studio.web.app/en/">
+  <link rel="alternate" hreflang="nb" href="https://tripcurrent-studio.web.app/nb/">
+  <link rel="alternate" hreflang="sv" href="https://tripcurrent-studio.web.app/sv/">
+  <link rel="alternate" hreflang="x-default" href="https://tripcurrent-studio.web.app/en/">
+  <script defer src="/analytics.js" data-measurement-id="G-HJM1GDFY9J" data-site-origin="https://tripcurrent-studio.web.app"></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="/en/"><img src="/media/tripcurrent-developer-icon.png" alt="" width="42" height="42">TripCurrent Studio</a>
+    <nav aria-label="TripCurrent Studio"><a href="/en/screens/">Screens</a><a href="#plans">Display modes and features</a><a href="#development">Development notes</a><a class="feedback-link" href="#feedback">Feedback</a></nav>
+    <nav class="language-bar" aria-label="Language"><a href="/" lang="ja" hreflang="ja">日本語</a><a href="/en/" lang="en" hreflang="en" aria-current="page">English</a><a href="/nb/" lang="nb" hreflang="nb">Norsk</a><a href="/sv/" lang="sv" hreflang="sv">Svenska</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img class="hero-image" src="/media/tripcurrent-coast.jpg" alt="" width="1600" height="900" fetchpriority="high">
+      <div class="hero-copy wrap">
+        <p class="product">PHEV Monitor &amp; TripCurrent Analyzer</p>
+        <h1>Outlander PHEV drive log analysis</h1>
+        <p class="intro">Open drive logs exported from PHEV Monitor to review fuel use, electricity use, regenerative braking and battery readings.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#screens">App screen examples (demo)</a>
+          <a class="analyzer-link" href="/analyzer/?lang=en">Open the analyzer</a>
+          <a class="test-link" href="#closed-test">Join the closed test</a>
+        </div>
+        <p class="privacy">The analyzer interface is currently in Japanese. Files stay in your browser.</p>
+      </div>
+    </section>
+    <section class="information wrap" id="screens" aria-labelledby="screens-heading">
+      <h2 id="screens-heading">App screen examples (demo)</h2>
+      <p class="section-intro">Select an image to enlarge it. These screenshots use demo data and show the Japanese app UI. They contain no real trip history, location data or vehicle IDs.</p>
+      <p class="section-intro"><a href="/en/screens/">Open the screen gallery</a></p>
+      <div class="screen-group"><h3>Free edition</h3><div class="screen-grid"><figure class="screen-card">
+      <a href="/media/screen-free-drive-wide.jpg"><img src="/media/screen-free-drive-wide.jpg" alt="PHEV Monitor — EV range and battery level on the dashboard (12.3-inch, Light)" loading="lazy"></a>
+      <figcaption><strong>EV range and battery level on the dashboard</strong><span class="screen-meta">12.3-inch / Light</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-free-drive-nine.png"><img src="/media/screen-free-drive-nine.png" alt="PHEV Monitor — Speed, regenerative power and battery level on a 9-inch display (Light)" loading="lazy"></a>
+      <figcaption><strong>Speed, regenerative power and battery level on a 9-inch display</strong><span class="screen-meta">9-inch / Light</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-free-drive-portrait.jpg"><img src="/media/screen-free-drive-portrait.jpg" alt="PHEV Monitor — Speed, battery level and EV range on a phone (Light)" loading="lazy"></a>
+      <figcaption><strong>Speed, battery level and EV range on a phone</strong><span class="screen-meta">Phone portrait / Light</span></figcaption>
+    </figure></div></div>
+      <div class="screen-group"><h3>Detailed views and settings</h3><div class="screen-grid"><figure class="screen-card">
+      <a href="/media/screen-full-hv-twin.jpg"><img src="/media/screen-full-hv-twin.jpg" alt="PHEV Monitor HV twin-dial screen for Motor and Engine (In-vehicle wide, Dark)" loading="lazy"></a>
+      <figcaption><strong>HV Twin Dial (Motor & Engine)</strong><span class="screen-meta">In-vehicle wide / Dark</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-full-charge-curve.jpg"><img src="/media/screen-full-charge-curve.jpg" alt="PHEV Monitor chart showing charging power and SoC on the same timeline (In-vehicle wide, Dark)" loading="lazy"></a>
+      <figcaption><strong>Fast charging: power and SoC</strong><span class="screen-meta">In-vehicle wide / Dark · Demo data</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-full-bms-96cell.jpg"><img src="/media/screen-full-bms-96cell.jpg" alt="PHEV Monitor BMS 96-cell voltage balance and daily SoH trend screen (In-vehicle wide, Dark)" loading="lazy"></a>
+      <figcaption><strong>96 cell voltages and SoH trend</strong><span class="screen-meta">In-vehicle wide / Dark</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-full-stats.jpg"><img src="/media/screen-full-stats.jpg" alt="PHEV Monitor parked trip analysis and period statistics screen (In-vehicle wide, Dark)" loading="lazy"></a>
+      <figcaption><strong>Parked Analysis & Period Stats</strong><span class="screen-meta">In-vehicle wide / Dark</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-settings-themes.jpg"><img src="/media/screen-settings-themes.jpg" alt="PHEV Monitor — Demo scenarios, language and display style (Dark)" loading="lazy"></a>
+      <figcaption><strong>Demo scenarios, language and display style</strong><span class="screen-meta">Dark</span></figcaption>
+    </figure></div></div>
+    </section>
+    <section class="details wrap" aria-labelledby="details-heading">
+      <div>
+        <h2 id="details-heading" tabindex="-1">PHEV Monitor for Android</h2>
+        <p class="section-intro">The app is designed for the GN0W Outlander PHEV. It reads vehicle data through a compatible OBD-II adapter.</p>
+      </div>
+      <dl class="features">
+        <div><dt>Compare drives on the same route</dt><dd>Set two to four trips side by side to see how driving conditions and settings affect fuel and electricity use.</dd></div>
+        <div id="development"><dt>Availability</dt><dd>Japan is the first planned launch market. Release dates and vehicle compatibility for other markets will be posted as they are confirmed.</dd></div>
+      </dl>
+    </section>
+    <section class="information wrap" id="plans" aria-labelledby="plans-heading">
+      <h2 id="plans-heading">Display modes and features</h2>
+      <p class="section-intro">We plan to release Free first. Pro and Advanced preview features in development.</p>
+      <ul class="plan-grid"><li>
+    <h3>Free</h3><p>A simple view of the stock dashboard basics, including speed, gear and battery charge.</p>
+  </li><li>
+    <h3>Pro</h3><p>Keep all trip logs, chart charging power and state of charge together, and switch between dashboard and measured SoC.</p>
+  </li><li>
+    <h3>Advanced</h3><p>Adjust the range to 1–60 minutes or 1–50 km, view voltages for all 96 cells, and customize your layout.</p>
+  </li></ul>
+    </section>
+    <section class="information wrap" id="closed-test" aria-labelledby="test-heading">
+      <h2 id="test-heading">Join the closed test</h2>
+      <p class="section-intro">We plan to start the Android closed test in January 2027. You can test with simulated drives in the app even without an OBD-II adapter.</p>
+      <p class="section-intro">To apply for production access on Google Play, we need at least 12 testers to stay opted in for 14 consecutive days.</p>
+      <p>Applications will open on this page when registration is ready.</p>
+    </section>
+    <section class="information wrap" id="feedback" aria-labelledby="feedback-heading">
+    <h2 id="feedback-heading">Feedback</h2>
+    <p class="section-intro">Please tell us what you would like to see in the app. Leave out names, email addresses, vehicle identification numbers, locations and raw logs.</p>
+    <p>The feedback form is being prepared.</p>
+  </section>
+  </main>
+  <footer class="site-footer wrap">
+    <span>© 2026 TripCurrent Studio</span>
+    <a href="/en/screens/">Screens</a>
+    <a href="/legal/" hreflang="ja">Site information (Japanese)</a>
+    <a href="#cookie-settings" id="cookie-link" hidden>Change cookie settings</a>
+    <p class="trademark">PHEV Monitor and TripCurrent Analyzer are independent third-party tools. They are neither affiliated with nor endorsed by Mitsubishi Motors Corporation or other vehicle manufacturers. Outlander is a registered trademark of Mitsubishi Motors Corporation. Other trademarks belong to their respective owners.</p>
+  </footer>
+  <aside class="cookie-settings wrap" id="cookie-settings" aria-labelledby="cookie-heading" hidden>
+    <div><h2 id="cookie-heading">Cookie settings</h2><p>We use Google Analytics on these product pages with your consent. You can change your choice anytime.</p></div>
+    <div class="cookie-actions">
+      <button type="button" id="cookie-decline">Essential only</button>
+      <button type="button" id="cookie-allow">Accept all</button>
+    </div>
+  </aside>
+</body>
+</html>

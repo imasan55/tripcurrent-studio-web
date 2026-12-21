@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PHEV Monitorの走行ケースとOBDログをブラウザで確認できます。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>走行ログ解析 | TripCurrent Analyzer</title>
+  <link rel="icon" href="/media/tripcurrent-developer-icon.png" type="image/png">
+  <link rel="canonical" href="https://tripcurrent-studio.web.app/analyzer/">
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="viewer_en.js"></script>
+  <script defer src="viewer_nb.js"></script>
+  <script defer src="viewer_sv.js"></script>
+  <script defer src="viewer_locale.js"></script>
+  <script defer src="viewer_units.js"></script>
+  <script defer src="battery.js"></script>
+  <script defer src="energy.js"></script>
+  <script defer src="reader.js"></script>
+  <script defer src="ranking.js"></script>
+  <script defer src="decoded_csv.js"></script>
+  <script defer src="trip_share.js"></script>
+  <script defer src="backup_zip.js"></script>
+  <script defer src="backup.js"></script>
+  <script defer src="timeline.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame heading">
+      <div>
+        <p class="brand"><a href="/">TripCurrent Studio</a></p>
+        <h1>TripCurrent Analyzer</h1>
+      </div>
+      <div class="viewer-language">
+        <label>Language <select id="viewer-language">
+          <option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option>
+          <option value="nb" lang="nb">Norsk (bokmål)</option><option value="sv" lang="sv">Svenska</option>
+        </select></label>
+        <label><span data-localize>単位</span> <select id="viewer-units">
+          <option value="jp">km/L</option><option value="metric">L/100 km</option>
+          <option value="us">mpg US</option><option value="uk">mpg UK</option>
+        </select></label>
+        <span class="privacy" data-localize>端末内で解析</span>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <section id="importer" class="importer" aria-label="ファイルの読み込み" data-localize-label>
+      <div>
+        <h2 data-localize>記録ファイルを開く</h2>
+        <p data-localize>走行データをまとめて開けます。アプリのバックアップ（ZIP）も読み込めます。</p>
+      </div>
+      <button id="pick-files" type="button" data-localize>ファイルを選ぶ</button>
+      <input id="files" type="file" accept=".json,.jsonl,.csv,.zip,application/json,text/csv,application/zip" multiple hidden>
+    </section>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="workspace" class="workspace" hidden>
+      <aside class="panel library">
+        <div class="section-header">
+          <h2 data-localize>読み込んだ記録</h2>
+          <button id="clear" class="secondary" type="button" data-localize>クリア</button>
+        </div>
+        <ul id="library" class="library-list"></ul>
+      </aside>
+      <div class="views">
+        <section class="panel" id="comparison" hidden aria-label="ケース比較" data-localize-label></section>
+        <section class="panel" id="detail" aria-live="polite"></section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

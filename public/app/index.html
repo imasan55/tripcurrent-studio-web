@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PHEV Monitorの機能紹介。Free版の基本運転表示、開発中のPro・Advanced機能、30分充電カーブ、96セルBMS、テーマカスタマイズをご紹介します。">
+  <title>アプリ紹介・機能一覧 | PHEV Monitor — TripCurrent Studio</title>
+  <link rel="icon" href="/media/tripcurrent-developer-icon.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="canonical" href="https://tripcurrent-studio.web.app/app/">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><img src="/media/tripcurrent-developer-icon.png" alt="" width="42" height="42"><span>TripCurrent Studio</span></a>
+    <nav aria-label="メインメニュー">
+      <a href="/app/" aria-current="page">アプリ紹介</a>
+      <a href="/compatibility/">対応機種</a>
+      <a href="/analyzer/">ログ解析</a>
+      <a href="/faq/">Q&amp;A</a>
+      <a href="/support/">サポート</a>
+    </nav>
+  </header>
+
+  <main class="legal wrap">
+    <h1>PHEV Monitor 機能ガイド</h1>
+    <p><a href="/screens/">スマホと車載ディスプレイの画面を見る</a></p>
+    <nav aria-label="言語 / Language">
+      <a href="#ja" hreflang="ja">日本語</a>
+      <a href="#en" lang="en" hreflang="en">English</a>
+    </nav>
+
+    <article lang="ja" aria-labelledby="ja">
+      <h2 id="ja">グレード構成と主な機能</h2>
+      <p>まずは無料の <strong>Free 版</strong>を公開予定です。<strong>Pro / Advanced</strong> は現在開発・検証中で、価格や提供条件は公開時に確定してご案内します。</p>
+
+      <section>
+        <h3>Free 版（基本運転モード）</h3>
+        <ul>
+          <li>速度、シフト・回生B段（B0–B5）、メーターSoC・使用可能kWh、EV航続可能距離、電費・燃費、駆動/回生/充電パワーバー、12V補機電圧を表示。</li>
+          <li>デモモード（アダプタ不要で動作体験）、走行ログ記録・1Hz CSV/JSONL書き出し、機種変更バックアップに対応。</li>
+          <li><a href="/media/screen-free-drive-wide.jpg">Free 走行画面（横）</a> / <a href="/media/screen-free-drive-portrait.jpg">Free 走行画面（縦）</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Pro / Advanced（開発中の詳細分析機能）</h3>
+        <ul>
+          <li><strong>EV / HV 2眼詳細・エコナビ</strong>：前後モーター出力/トルク、エンジン回転/直結状態、発電効率を表示（<a href="/media/screen-full-hv-twin.jpg">HV 2眼画面</a>）。</li>
+          <li><strong>30分充電出力推移（ChargePowerCurve）</strong>：充電電力（kW）と SoC（%）の推移を同一時間軸で可視化し、出力低下点を記録（<a href="/media/screen-full-charge-curve.jpg">充電カーブ画面</a>）。</li>
+          <li><strong>BMS 96セル・長期推移</strong>：96セル電圧バランス（ΔmV）、モジュール温度、推定DCIR、SoH日次推移を確認（<a href="/media/screen-full-bms-96cell.jpg">96セルBMS画面</a>）。</li>
+          <li><strong>同一ルート比較・統計</strong>：複数トリップをケースにまとめ、条件差と燃費・電費・回生量を比較（<a href="/media/screen-full-stats.jpg">記録・統計画面</a>）。</li>
+          <li><strong>テーマテイスト &amp; レイアウト</strong>：標準、シンプル、クールビューティー等12種のテーマテイストと7種のコックピットレイアウトを選択可能（<a href="/media/screen-settings-themes.jpg">設定・テーマ画面</a>）。</li>
+        </ul>
+      </section>
+    </article>
+
+    <article lang="en" aria-labelledby="en">
+      <h2 id="en">Features &amp; Editions</h2>
+      <p>The free <strong>Free edition</strong> will launch first. <strong>Pro / Advanced</strong> tiers are currently in development; final availability and pricing will be announced at release.</p>
+      <section>
+        <h3>Key Capabilities</h3>
+        <ul>
+          <li><strong>Free</strong>: Speed, shift/regen level (B0–B5), Meter SoC, EV range, efficiency, bidirectional power bar, 12V auxiliary monitor, Demo mode, and log export.</li>
+          <li><strong>Pro / Advanced (in development)</strong>: Twin-dial EV/HV telemetry, 30-minute ChargePowerCurve, 96-cell BMS voltage &amp; temperature balance, same-route case comparison, and 12 theme tastes.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>© 2026 TripCurrent Studio</span>
+    <nav aria-label="サイトの情報">
+      <a href="/">トップ</a>
+      <a href="/compatibility/">対応機種</a>
+      <a href="/analyzer/">ログ解析</a>
+      <a href="/faq/">Q&amp;A</a>
+      <a href="/support/">サポート</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Öppna körloggar från PHEV Monitor för att se bränsleförbrukning, elförbrukning, bromsenergiåtervinning och batteridata.">
+  <title>Analysera körloggar från Outlander PHEV | TripCurrent Studio</title>
+  <link rel="icon" href="/media/tripcurrent-developer-icon.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="canonical" href="https://tripcurrent-studio.web.app/sv/">
+  <link rel="alternate" hreflang="ja" href="https://tripcurrent-studio.web.app/">
+  <link rel="alternate" hreflang="en" href="https://tripcurrent-studio.web.app/en/">
+  <link rel="alternate" hreflang="nb" href="https://tripcurrent-studio.web.app/nb/">
+  <link rel="alternate" hreflang="sv" href="https://tripcurrent-studio.web.app/sv/">
+  <link rel="alternate" hreflang="x-default" href="https://tripcurrent-studio.web.app/en/">
+  <script defer src="/analytics.js" data-measurement-id="G-HJM1GDFY9J" data-site-origin="https://tripcurrent-studio.web.app"></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="/sv/"><img src="/media/tripcurrent-developer-icon.png" alt="" width="42" height="42">TripCurrent Studio</a>
+    <nav aria-label="TripCurrent Studio"><a href="/sv/screens/">Skärmbilder</a><a href="#plans">Visningslägen och funktioner</a><a href="#development">Utvecklingsnytt</a><a class="feedback-link" href="#feedback">Synpunkter</a></nav>
+    <nav class="language-bar" aria-label="Language"><a href="/" lang="ja" hreflang="ja">日本語</a><a href="/en/" lang="en" hreflang="en">English</a><a href="/nb/" lang="nb" hreflang="nb">Norsk</a><a href="/sv/" lang="sv" hreflang="sv" aria-current="page">Svenska</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img class="hero-image" src="/media/tripcurrent-coast.jpg" alt="" width="1600" height="900" fetchpriority="high">
+      <div class="hero-copy wrap">
+        <p class="product">PHEV Monitor &amp; TripCurrent Analyzer</p>
+        <h1>Analysera körloggar från Outlander PHEV</h1>
+        <p class="intro">Öppna körloggar från PHEV Monitor för att se bränsleförbrukning, elförbrukning, bromsenergiåtervinning och batteridata.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#screens">Skärmbilder av appen (demo)</a>
+          <a class="analyzer-link" href="/analyzer/?lang=sv">Öppna analysverktyget</a>
+          <a class="test-link" href="#closed-test">Delta i det slutna testet</a>
+        </div>
+        <p class="privacy">Analysverktyget är för närvarande på japanska. Filerna stannar i webbläsaren.</p>
+      </div>
+    </section>
+    <section class="information wrap" id="screens" aria-labelledby="screens-heading">
+      <h2 id="screens-heading">Skärmbilder av appen (demo)</h2>
+      <p class="section-intro">Välj en bild för att förstora den. Skärmbilderna visar demodata med japanskt appgränssnitt och innehåller ingen verklig körhistorik, platsdata eller fordons-ID.</p>
+      <p class="section-intro"><a href="/sv/screens/">Öppna skärmbildsgalleriet</a></p>
+      <div class="screen-group"><h3>Gratisversionen Free</h3><div class="screen-grid"><figure class="screen-card">
+      <a href="/media/screen-free-drive-wide.jpg"><img src="/media/screen-free-drive-wide.jpg" alt="PHEV Monitor — Elektrisk räckvidd och batterinivå i bilen (12,3 tum, ljus)" loading="lazy"></a>
+      <figcaption><strong>Elektrisk räckvidd och batterinivå i bilen</strong><span class="screen-meta">12,3 tum / Ljus</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-free-drive-nine.png"><img src="/media/screen-free-drive-nine.png" alt="PHEV Monitor — Hastighet, regenereringseffekt och batterinivå på en 9-tumsskärm (ljus)" loading="lazy"></a>
+      <figcaption><strong>Hastighet, regenereringseffekt och batterinivå på en 9-tumsskärm</strong><span class="screen-meta">9 tum / Ljus</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-free-drive-portrait.jpg"><img src="/media/screen-free-drive-portrait.jpg" alt="PHEV Monitor — Hastighet, batterinivå och elektrisk räckvidd på mobilen (ljus)" loading="lazy"></a>
+      <figcaption><strong>Hastighet, batterinivå och elektrisk räckvidd på mobilen</strong><span class="screen-meta">Stående mobil / Ljus</span></figcaption>
+    </figure></div></div>
+      <div class="screen-group"><h3>Detaljerade vyer och inställningar</h3><div class="screen-grid"><figure class="screen-card">
+      <a href="/media/screen-full-hv-twin.jpg"><img src="/media/screen-full-hv-twin.jpg" alt="PHEV Monitor HV dubbla mätare för elmotor och förbränningsmotor (Bred bilskärm, mörk)" loading="lazy"></a>
+      <figcaption><strong>HV dubbla mätare (El och motor)</strong><span class="screen-meta">Bred bilskärm / Mörk</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-full-charge-curve.jpg"><img src="/media/screen-full-charge-curve.jpg" alt="Laddeffekt och SoC på samma tidsaxel i PHEV Monitor (Bred bilskärm, mörk)" loading="lazy"></a>
+      <figcaption><strong>Laddkurva: effekt och SoC</strong><span class="screen-meta">Bred bilskärm / Mörk · Demodata</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-full-bms-96cell.jpg"><img src="/media/screen-full-bms-96cell.jpg" alt="PHEV Monitor BMS 96-cellers spänningsbalans och daglig SoH-trend (Bred bilskärm, mörk)" loading="lazy"></a>
+      <figcaption><strong>Cellspänningar och SoH över tid</strong><span class="screen-meta">Bred bilskärm / Mörk</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-full-stats.jpg"><img src="/media/screen-full-stats.jpg" alt="PHEV Monitor analys och periodstatistik efter parkering (Bred bilskärm, mörk)" loading="lazy"></a>
+      <figcaption><strong>Analys och periodstatistik</strong><span class="screen-meta">Bred bilskärm / Mörk</span></figcaption>
+    </figure><figure class="screen-card">
+      <a href="/media/screen-settings-themes.jpg"><img src="/media/screen-settings-themes.jpg" alt="PHEV Monitor — Demokörning, språk och visningsläge (mörk)" loading="lazy"></a>
+      <figcaption><strong>Demokörning, språk och visningsläge</strong><span class="screen-meta">Mörk</span></figcaption>
+    </figure></div></div>
+    </section>
+    <section class="details wrap" aria-labelledby="details-heading">
+      <div>
+        <h2 id="details-heading" tabindex="-1">PHEV Monitor för Android</h2>
+        <p class="section-intro">Appen är utvecklad för Outlander PHEV (GN0W). Den läser fordonsdata via en kompatibel OBD-II-adapter.</p>
+      </div>
+      <dl class="features">
+        <div><dt>Jämför körningar på samma sträcka</dt><dd>Jämför två till fyra körningar och se hur körförhållanden och inställningar påverkar bränsle- och elförbrukningen.</dd></div>
+        <div id="development"><dt>Tillgänglighet</dt><dd>Lanseringen planeras först i Japan. Lanseringsdatum och bilkompatibilitet för andra marknader publiceras när de är bekräftade.</dd></div>
+      </dl>
+    </section>
+    <section class="information wrap" id="plans" aria-labelledby="plans-heading">
+      <h2 id="plans-heading">Visningslägen och funktioner</h2>
+      <p class="section-intro">Vi planerar att släppa gratisversionen Free först. Pro och Advanced visar funktioner under utveckling.</p>
+      <ul class="plan-grid"><li>
+    <h3>Free</h3><p>En enkel vy med hastighet, växelläge och batterinivå, som på bilens instrumentpanel.</p>
+  </li><li>
+    <h3>Pro</h3><p>Spara alla resor, se laddeffekt och batterinivå i samma diagram och växla mellan visad och uppmätt SoC.</p>
+  </li><li>
+    <h3>Advanced</h3><p>Välj 1–60 minuter eller 1–50 km, se spänningen i alla 96 celler och anpassa layouten.</p>
+  </li></ul>
+    </section>
+    <section class="information wrap" id="closed-test" aria-labelledby="test-heading">
+      <h2 id="test-heading">Delta i det slutna testet</h2>
+      <p class="section-intro">Vi planerar ett slutet Android-test i januari 2027. Du kan testa simulerade körningar i appen utan OBD-II-adapter.</p>
+      <p class="section-intro">För att ansöka om produktionsåtkomst på Google Play måste minst 12 testare vara anmälda i 14 dagar i följd.</p>
+      <p>Ansökan öppnar på den här sidan när registreringen är klar.</p>
+    </section>
+    <section class="information wrap" id="feedback" aria-labelledby="feedback-heading">
+    <h2 id="feedback-heading">Synpunkter</h2>
+    <p class="section-intro">Berätta gärna vad du vill se i appen. Utelämna namn, e-postadresser, chassinummer, positionsuppgifter och råloggar.</p>
+    <p>Formuläret för synpunkter förbereds.</p>
+  </section>
+  </main>
+  <footer class="site-footer wrap">
+    <span>© 2026 TripCurrent Studio</span>
+    <a href="/sv/screens/">Skärmbilder</a>
+    <a href="/legal/" hreflang="ja">Information om webbplatsen (japanska)</a>
+    <a href="#cookie-settings" id="cookie-link" hidden>Ändra cookieinställningar</a>
+    <p class="trademark">PHEV Monitor och TripCurrent Analyzer är oberoende tredjepartsverktyg utan koppling till Mitsubishi Motors Corporation eller andra biltillverkare. Outlander är ett registrerat varumärke som tillhör Mitsubishi Motors Corporation.</p>
+  </footer>
+  <aside class="cookie-settings wrap" id="cookie-settings" aria-labelledby="cookie-heading" hidden>
+    <div><h2 id="cookie-heading">Cookieinställningar</h2><p>Vi använder Google Analytics på produktsidorna om du samtycker. Du kan ändra valet när som helst.</p></div>
+    <div class="cookie-actions">
+      <button type="button" id="cookie-decline">Endast nödvändiga</button>
+      <button type="button" id="cookie-allow">Godkänn alla</button>
+    </div>
+  </aside>
+</body>
+</html>

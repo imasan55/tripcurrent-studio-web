@@ -1,0 +1,181 @@
+name: Deploy TripCurrent Studio Web
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify sealed artifact manifest and staging/production configs
+        run: node verify-artifact.cjs
+
+  package-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: hosting-staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Seal staging artifact tarball and SHA-256
+        run: |
+          set -euo pipefail
+          tar --directory=public -czf "$RUNNER_TEMP/tripcurrent-site.tgz" .
+          cd "$RUNNER_TEMP"
+          sha256sum tripcurrent-site.tgz | cut -d ' ' -f 1 > tripcurrent-site.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tripcurrent-site-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tripcurrent-site.tgz
+            ${{ runner.temp }}/tripcurrent-site.sha256
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+
+  deploy-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: package-staging
+    runs-on: ubuntu-latest
+    environment: hosting-staging
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: tripcurrent-site-${{ github.sha }}
+          path: ${{ runner.temp }}/staged
+      - name: Unpack and verify staged tarball against manifest
+        run: |
+          set -euo pipefail
+          actual="$(sha256sum "$RUNNER_TEMP/staged/tripcurrent-site.tgz" | cut -d ' ' -f 1)"
+          expected="$(tr -d '[:space:]' < "$RUNNER_TEMP/staged/tripcurrent-site.sha256")"
+          test "$actual" = "$expected"
+          rm -rf public && mkdir -p public
+          tar -xzf "$RUNNER_TEMP/staged/tripcurrent-site.tgz" -C public
+          node verify-artifact.cjs
+      - name: Validate dedicated staging Firebase project (must differ from production)
+        env:
+          STAGING_PROJECT: ${{ vars.STAGING_FIREBASE_PROJECT }}
+          PROD_PROJECT: tripcurrent-studio
+        run: |
+          set -euo pipefail
+          test -n "$STAGING_PROJECT" || { echo "STAGING_FIREBASE_PROJECT is required."; exit 1; }
+          test "$STAGING_PROJECT" != "$PROD_PROJECT" || { echo "Staging project must be separate from production ($PROD_PROJECT)."; exit 1; }
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.STAGING_WIF_PROVIDER }}
+          service_account: ${{ vars.STAGING_WIF_SERVICE_ACCOUNT }}
+      - name: Deploy to dedicated staging project (global noindex, CSP connect-src 'none')
+        env:
+          STAGING_PROJECT: ${{ vars.STAGING_FIREBASE_PROJECT }}
+        run: npx --yes firebase-tools@13 deploy --only hosting --project "$STAGING_PROJECT" --config firebase.staging.json
+
+  gate:
+    name: Verify staging provenance
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: verify
+    runs-on: ubuntu-latest
+    outputs:
+      staged-sha: ${{ steps.provenance.outputs.staged-sha }}
+      run-id: ${{ steps.provenance.outputs.run-id }}
+    steps:
+      - name: Require same-repository develop -> main PR, matching tree, and successful staging artifact
+        id: provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          from_develop='select(.head.repo.full_name == $repo and .base.repo.full_name == $repo and .head.ref == "develop" and .base.ref == "main")'
+          if [[ "$EVENT" == pull_request ]]; then
+            pr=$(jq -ce --arg repo "$REPOSITORY" ".pull_request | $from_develop" "$GITHUB_EVENT_PATH")
+          else
+            pr=$(gh api --paginate "repos/$REPOSITORY/commits/$COMMIT/pulls" |
+              jq -sec --arg repo "$REPOSITORY" --arg commit "$COMMIT" \
+                "map(.[]) | map($from_develop | select(.merged_at and .merge_commit_sha == \$commit)) | select(length == 1) | .[0]")
+          fi
+          head=$(jq -er '.head.sha | select(test("^[0-9a-f]{40}$"))' <<< "$pr")
+          if [[ "$EVENT" == push ]]; then
+            test "$(gh api "repos/$REPOSITORY/git/commits/$COMMIT" --jq .tree.sha)" = \
+                 "$(gh api "repos/$REPOSITORY/git/commits/$head" --jq .tree.sha)"
+          fi
+          for attempt in {1..40}; do
+            runs=$(gh api "repos/$REPOSITORY/actions/workflows/deploy.yml/runs?branch=develop&event=push&head_sha=$head&status=success")
+            run=$(jq -r --arg head "$head" '[.workflow_runs[] | select(.head_sha == $head and .conclusion == "success")][0].id // empty' <<< "$runs")
+            if [[ -n "$run" ]] && gh api "repos/$REPOSITORY/actions/runs/$run/artifacts" |
+              jq -e --arg expected "tripcurrent-site-$head" 'any(.artifacts[]; .name == $expected and .expired == false)' >/dev/null; then
+              break
+            fi
+            run=""
+            if [[ "$EVENT" == push ]]; then break; fi
+            sleep 15
+          done
+          test -n "$run" || { echo "A successful staging run with a retained artifact is required for $head."; exit 1; }
+          printf 'staged-sha=%s\nrun-id=%s\n' "$head" "$run" >> "$GITHUB_OUTPUT"
+
+  deploy-production:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.forced
+    needs: gate
+    runs-on: ubuntu-latest
+    environment: hosting-production
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download exact verified staging artifact from approved run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGED_SHA: ${{ needs.gate.outputs.staged-sha }}
+          RUN_ID: ${{ needs.gate.outputs.run-id }}
+        run: |
+          set -euo pipefail
+          gh run download "$RUN_ID" -n "tripcurrent-site-$STAGED_SHA" -D "$RUNNER_TEMP/staged"
+          actual="$(sha256sum "$RUNNER_TEMP/staged/tripcurrent-site.tgz" | cut -d ' ' -f 1)"
+          expected="$(tr -d '[:space:]' < "$RUNNER_TEMP/staged/tripcurrent-site.sha256")"
+          test "$actual" = "$expected"
+          rm -rf public && mkdir -p public
+          tar -xzf "$RUNNER_TEMP/staged/tripcurrent-site.tgz" -C public
+          node verify-artifact.cjs
+      - name: Validate dedicated production WIF service account (must differ from staging)
+        env:
+          STAGING_SA: ${{ vars.STAGING_WIF_SERVICE_ACCOUNT }}
+          PROD_SA: ${{ vars.PROD_WIF_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          test -n "$PROD_SA" || { echo "PROD_WIF_SERVICE_ACCOUNT is required."; exit 1; }
+          test "$PROD_SA" != "$STAGING_SA" || { echo "Production service account must be separate from staging."; exit 1; }
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.PROD_WIF_PROVIDER }}
+          service_account: ${{ vars.PROD_WIF_SERVICE_ACCOUNT }}
+      - name: Deploy exact promoted artifact to live production
+        run: npx --yes firebase-tools@13 deploy --only hosting --project tripcurrent-studio --config firebase.json
